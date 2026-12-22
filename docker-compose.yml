@@ -1,0 +1,13 @@
+services:
+  api:
+    build: ./api
+    container_name: prex-inventory-api
+    ports:
+      - "8000:8000"
+    environment:
+      # Definir la clave en un archivo .env (ver .env.example)
+      API_KEY: ${API_KEY:?Definí API_KEY en el archivo .env}
+      TRUST_AGENT_IP: ${TRUST_AGENT_IP:-true}
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
